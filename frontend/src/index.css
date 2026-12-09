@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@config "../tailwind.config.js";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  :root {
+    --background: 220 40% 98%;
+    /* Light Blueish White */
+    --foreground: 222.2 84% 4.9%;
+
+    /* Mystic Blue Primary (Vibrant Blue) */
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Ethereal Cyan/Gold Secondary */
+    --secondary: 190 90% 50%;
+    /* Cyan/Teal accent */
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --muted: 220 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    /* Soft night slate, less saturated than pure navy so layers stay distinguishable */
+    --background: 222 22% 12%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 20% 16%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 20% 16%;
+    --popover-foreground: 210 40% 96%;
+
+    /* Glowing Blue Primary, white text keeps buttons readable */
+    --primary: 217 91% 64%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Cyan Secondary */
+    --secondary: 190 70% 55%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 18% 21%;
+    --muted-foreground: 218 16% 74%;
+    --accent: 222 18% 23%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 16% 28%;
+    --input: 222 16% 30%;
+    --ring: 217 91% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-sans;
+    /* Revert to sans-serif if Cinzel is not desired */
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation-name: enter;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+  }
+
+  .fade-in {
+    animation-name: fadeIn;
+  }
+
+  /* Glassmorphism utility */
+  .glass {
+    @apply backdrop-blur-md bg-white/30 border border-white/10 shadow-lg;
+  }
+
+  /* Text gradient utility */
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200;
+  }
+
+  .text-gradient-mystic {
+    /* Blue to Cyan Gradient */
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-400;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
